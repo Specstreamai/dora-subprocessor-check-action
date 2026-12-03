@@ -1,0 +1,33 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: dora
+        uses: ./
+        with:
+          domains: stripe.com, datadoghq.com, slack.com, atlassian.com
+      - run: |
+          echo "matched=${{ steps.dora.outputs.matched }} rows=${{ steps.dora.outputs.subprocessor-links }} shared=${{ steps.dora.outputs.shared-fourth-parties }}"
+          ls -la dora-register || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dora-register
+          path: dora-register/
+          if-no-files-found: ignore

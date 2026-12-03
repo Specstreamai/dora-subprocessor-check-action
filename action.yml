@@ -1,0 +1,63 @@
+name: "SpecStream DORA Subprocessor Check"
+description: "Map the subprocessors behind your ICT providers for EU DORA and write B_05.01 and B_05.02 register files."
+author: "SpecStream"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  domains:
+    description: "ICT provider domains, separated by commas, spaces or new lines, for example stripe.com, datadoghq.com."
+    required: false
+    default: ""
+  domains-file:
+    description: "Path to a text or CSV file with one provider domain per line (first column). Lines starting with # are skipped."
+    required: false
+    default: ""
+  api-key:
+    description: "Optional SpecStream API key for every B_05.02 row ($0.05 a provider found). Without it the free check runs."
+    required: false
+    default: ""
+  output-dir:
+    description: "Folder for B_05.01.csv, B_05.02.csv and snapshot.json."
+    required: false
+    default: "dora-register"
+  write-csv:
+    description: "Write the B_05.01 and B_05.02 CSV files."
+    required: false
+    default: "true"
+  baseline:
+    description: "Path to the snapshot.json of an earlier run. The summary then lists subprocessors added or removed since."
+    required: false
+    default: ""
+  fail-on-change:
+    description: "Fail the step when a provider added or removed a subprocessor since the baseline."
+    required: false
+    default: "false"
+  fail-on-error:
+    description: "Fail the step when SpecStream does not answer or the free limit is reached. Off by default."
+    required: false
+    default: "false"
+outputs:
+  matched:
+    description: "Providers with a published subprocessor list."
+  subprocessor-links:
+    description: "Rows written to B_05.02."
+  shared-fourth-parties:
+    description: "Subprocessors used by two or more of your providers."
+  unmatched:
+    description: "Providers with no tracked list, comma separated."
+  changes:
+    description: "Providers whose subprocessors changed since the baseline."
+  changes-json:
+    description: "The changes as JSON."
+  snapshot:
+    description: "Path of this run's snapshot.json, the baseline for the next run."
+  b0501-csv:
+    description: "Path of B_05.01.csv."
+  b0502-csv:
+    description: "Path of B_05.02.csv."
+  summary:
+    description: "The Step Summary as Markdown."
+runs:
+  using: "node24"
+  main: "src/index.mjs"

@@ -1,0 +1,14 @@
+{
+  "name": "dora-subprocessor-check-action",
+  "version": "1.0.0",
+  "description": "GitHub Action: map the subprocessors behind your ICT providers for EU DORA, with B_05.01 and B_05.02 register files.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
