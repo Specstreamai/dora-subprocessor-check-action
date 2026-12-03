@@ -88,7 +88,7 @@ jobs:
   dora:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - id: dora
         uses: Specstreamai/dora-subprocessor-check-action@v1
         with:
@@ -112,7 +112,7 @@ jobs:
       - uses: Specstreamai/dora-subprocessor-check-action@v1
         with:
           domains-file: compliance/ict-providers.csv
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dora-register
           path: dora-register/
