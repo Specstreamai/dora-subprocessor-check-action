@@ -157,7 +157,7 @@ The [EU DORA Subprocessor Monitor](https://specstream.ai/v1/data/subprocessors/f
 * [dora-roi-generator](https://github.com/Specstreamai/dora-roi-generator): a Python script for the same files from a vendor list.
 * [Backlink and Authority Check](https://github.com/Specstreamai/open-backlink-check-action): the companion action for domain authority.
 
-SpecStream is the live web data engine: search, extraction, structured lists and monitors from the live web, with a source for every value. [specstream.ai](https://specstream.ai/?utm_source=github_action&utm_medium=dora_subprocessor_check)
+SpecStream is the live web data engine: search, extraction, structured data, signals and monitors from the live web, with a source for every value. [specstream.ai](https://specstream.ai/?utm_source=github_action&utm_medium=dora_subprocessor_check)
 
 ## License
 

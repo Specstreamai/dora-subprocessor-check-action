@@ -67,6 +67,14 @@ export function parseDomains(...sources) {
   return { domains: out, invalid };
 }
 
+// A file gives one domain per line, in its first column, so a CSV with a name column reads cleanly.
+export function firstColumn(text) {
+  return String(text ?? "")
+    .split(/\r?\n/)
+    .map((line) => line.replace(/#.*$/, "").split(/[,;\t]/)[0].trim().replace(/^"|"$/g, ""))
+    .join("\n");
+}
+
 export class ApiError extends Error {
   constructor(message, { status = 0, code = "", signupUrl = "" } = {}) {
     super(message);

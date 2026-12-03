@@ -5,6 +5,7 @@ import {
   ApiError,
   B0502_COLUMNS,
   diffSnapshots,
+  firstColumn,
   freeCheck,
   keyedCheck,
   monitorUrl,
@@ -24,6 +25,11 @@ test("parseDomains reads lists, CSV first columns and URLs", () => {
   const { domains, invalid } = parseDomains("stripe.com, https://www.datadoghq.com/legal", "domain,name\nnotion.so,Notion\n# skip\n???");
   assert.deepEqual(domains, ["stripe.com", "datadoghq.com", "notion.so"]);
   assert.ok(invalid.includes("???"));
+});
+
+test("a provider file is read by its first column only", () => {
+  const file = "domain,name,parent\nstripe.com,Stripe,payments.example.com\ndatadoghq.com;Datadog\n";
+  assert.deepEqual(parseDomains("", firstColumn(file)), { domains: ["stripe.com", "datadoghq.com"], invalid: [] });
 });
 
 test("free check posts batches of 25 and rebuilds provider to subprocessor links", async () => {
@@ -69,10 +75,10 @@ test("keyed check calls the metered API per provider, skips 404 for free, sends 
     }
     return reply({ ok: true, provider: doc.matched_vendors[0], subprocessors_count: rows.length, rows, billing: { charged_cents: 5 } });
   };
-  const result = await keyedCheck(["stripe.com", "no-list-example.com"], "sk_test", { fetchImpl, runId: "42-1" });
+  const result = await keyedCheck(["stripe.com", "no-list-example.com"], "sk_test", { fetchImpl, runId: "42" });
   assert.equal(seen[0].url, "https://api.specstream.ai/v1/data/dora/subprocessors?domain=stripe.com&format=json");
   assert.equal(seen[0].init.headers.authorization, "Bearer sk_test");
-  assert.equal(seen[0].init.headers["idempotency-key"], "gha-42-1-stripe.com");
+  assert.equal(seen[0].init.headers["idempotency-key"], "gha-42-stripe.com");
   assert.deepEqual(result.unmatched, ["no-list-example.com"]);
   assert.equal(result.links.length, rows.length);
   assert.equal(result.vendors[0].subprocessors_count, rows.length);

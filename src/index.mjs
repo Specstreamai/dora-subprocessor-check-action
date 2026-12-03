@@ -6,6 +6,7 @@ import {
   B0501_COLUMNS,
   B0502_COLUMNS,
   diffSnapshots,
+  firstColumn,
   freeCheck,
   keyedCheck,
   parseDomains,
@@ -41,7 +42,7 @@ async function main() {
   if (apiKey) console.log(`::add-mask::${apiKey}`);
   const file = input("domains-file");
   const fileText = file ? readFileSync(resolve(workspace, file), "utf8") : "";
-  const { domains, invalid } = parseDomains(input("domains"), fileText);
+  const { domains, invalid } = parseDomains(input("domains"), firstColumn(fileText));
   if (!domains.length) {
     throw new Error("Give at least one ICT provider domain in `domains` or `domains-file`, for example stripe.com.");
   }
@@ -53,7 +54,7 @@ async function main() {
   let result;
   try {
     result = apiKey
-      ? await keyedCheck(domains, apiKey, { runId: `${process.env.GITHUB_RUN_ID || "local"}-${process.env.GITHUB_RUN_ATTEMPT || "1"}` })
+      ? await keyedCheck(domains, apiKey, { runId: process.env.GITHUB_RUN_ID || "" })
       : await freeCheck(domains);
   } catch (error) {
     if (!(error instanceof ApiError) || failOnError) throw error;
